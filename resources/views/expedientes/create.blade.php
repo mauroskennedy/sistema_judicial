@@ -12,51 +12,92 @@
                     <form action="{{ route('expedientes.store') }}" method="POST">
                         @csrf
                         <div class="row g-3">
+                            <!-- Número de Libro -->
                             <div class="col-md-6">
                                 <label class="form-label fw-semibold">Número de Libro <span class="text-danger">*</span></label>
-                                <input type="text" name="numero_libro" class="form-control" required>
+                                <input type="text" name="numero_libro" class="form-control" value="{{ old('numero_libro') }}" required>
+                                @error('numero_libro')
+                                    <small class="text-danger">{{ $message }}</small>
+                                @enderror
                             </div>
 
+                            <!-- Cliente -->
                             <div class="col-md-6">
                                 <label class="form-label fw-semibold">Cliente <span class="text-danger">*</span></label>
                                 <select name="user_id" class="form-select select2" required>
                                     <option value="">Seleccione un cliente</option>
                                     @foreach($users as $user)
-                                    <option value="{{ $user->id }}">
-                                        {{ $user->nombre }} {{ $user->apellido_pat }} {{ $user->apellido_mat }} | CI: {{ $user->ci }}
-                                    </option>
+                                        <option value="{{ $user->id }}" {{ old('user_id') == $user->id ? 'selected' : '' }}>
+                                            {{ $user->nombre }} {{ $user->apellido_pat }} {{ $user->apellido_mat }} | CI: {{ $user->ci }}
+                                        </option>
                                     @endforeach
                                 </select>
+                                @error('user_id')
+                                    <small class="text-danger">{{ $message }}</small>
+                                @enderror
                             </div>
 
+                            <!-- Tipo -->
                             <div class="col-md-6">
                                 <label class="form-label fw-semibold">Tipo <span class="text-danger">*</span></label>
                                 <select name="tipo_id" class="form-select" required>
                                     <option value="">Seleccione tipo</option>
                                     @foreach($tipos as $tipo)
-                                    <option value="{{ $tipo->id }}">{{ $tipo->nombre_tipo }}</option>
+                                        <option value="{{ $tipo->id }}" {{ old('tipo_id') == $tipo->id ? 'selected' : '' }}>
+                                            {{ $tipo->nombre_tipo }}
+                                        </option>
                                     @endforeach
                                 </select>
+                                @error('tipo_id')
+                                    <small class="text-danger">{{ $message }}</small>
+                                @enderror
                             </div>
 
+                            <!-- Estado -->
                             <div class="col-md-6">
                                 <label class="form-label fw-semibold">Estado <span class="text-danger">*</span></label>
                                 <select name="estado_id" class="form-select" required>
                                     <option value="">Seleccione estado</option>
                                     @foreach($estados as $estado)
-                                    <option value="{{ $estado->id }}">{{ $estado->nombre_estados }}</option>
+                                        <option value="{{ $estado->id }}" {{ old('estado_id') == $estado->id ? 'selected' : '' }}>
+                                            {{ $estado->nombre_estados }}
+                                        </option>
                                     @endforeach
                                 </select>
+                                @error('estado_id')
+                                    <small class="text-danger">{{ $message }}</small>
+                                @enderror
                             </div>
 
+                            <!-- Despacho -->
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Despacho <span class="text-danger">*</span></label>
+                                <select name="despacho_id" class="form-select" required>
+                                    <option value="">Seleccione el despacho</option>
+                                    @foreach($despachos as $despacho)
+                                        <option value="{{ $despacho->id }}" {{ old('despacho_id') == $despacho->id ? 'selected' : '' }}>
+                                            {{ $despacho->nombre_despacho }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                                @error('despacho_id')
+                                    <small class="text-danger">{{ $message }}</small>
+                                @enderror
+                            </div>
+
+                            <!-- Fecha -->
                             <div class="col-md-6">
                                 <label class="form-label fw-semibold">Fecha de Apertura</label>
-                                <input type="date" name="fecha" class="form-control">
+                                <input type="date" name="fecha" class="form-control" value="{{ old('fecha') }}">
+                                @error('fecha')
+                                    <small class="text-danger">{{ $message }}</small>
+                                @enderror
                             </div>
                         </div>
 
+                        <!-- Botones -->
                         <div class="mt-4 d-flex justify-content-end gap-2">
-                            <a href="{{ route('expedientes.index') }}" class="btn btn-secondary shadow-sm">Cancelar</a>
+                            <a href="{{ route('expedientes.index') }}" class="btn btn-danger shadow-sm">Cancelar</a>
                             <button type="submit" class="btn btn-success shadow-sm">Guardar</button>
                         </div>
                     </form>

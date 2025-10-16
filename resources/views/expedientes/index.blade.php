@@ -4,9 +4,11 @@
 <div class="container my-5">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h3 class="fw-bold">Expedientes</h3>
+        @if(Auth::user()->role == 'admin')
         <a href="{{ route('expedientes.create') }}" class="btn btn-primary shadow-sm">
             <i class="bi bi-plus-lg"></i> Nuevo Expediente
         </a>
+        @endif
     </div>
 
     <div class="card shadow-sm border-0">
@@ -20,8 +22,13 @@
                         <th>CI</th>
                         <th>Tipo</th>
                         <th>Estado</th>
+                        <th>Despacho</th>
                         <th>Fecha</th>
+                        @if(Auth::user()->role == 'admin')
                         <th class="text-center">Acciones</th>
+                        @else
+                        <th style="display:none;"></th> <!-- columna invisible para usuarios normales -->
+                        @endif
                     </tr>
                 </thead>
                 <tbody>
@@ -34,25 +41,35 @@
                         <td>{{ $expediente->tipo->nombre_tipo }}</td>
                         <td>{{ $expediente->estado->nombre_estados }}</td>
                         <td>
-                            {{ $expediente->fecha ? \Carbon\Carbon::parse($expediente->fecha)->format('d/m/Y') : '-' }}
+                            @if($expediente->despacho)
+                                {{ $expediente->despacho->nombre_despacho }}
+                            @else
+                                -
+                            @endif
                         </td>
+                        <td>{{ $expediente->fecha ? \Carbon\Carbon::parse($expediente->fecha)->format('d/m/Y') : '-' }}</td>
+                        <!-- Siempre renderiza la columna de acciones -->
                         <td class="text-center">
-                            <a href="{{ route('expedientes.edit', $expediente->id) }}" class="btn btn-sm btn-warning shadow-sm">
-                                <i class="bi bi-pencil-square"></i> Editar
-                            </a>
-                            <form action="{{ route('expedientes.destroy', $expediente->id) }}" method="POST" class="d-inline">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-sm btn-danger shadow-sm"
-                                    onclick="return confirm('¿Está seguro de eliminar este expediente?')">
-                                    <i class="bi bi-trash"></i> Eliminar
-                                </button>
-                            </form>
+                            @if(Auth::user()->role == 'admin')
+                                <a href="{{ route('expedientes.edit', $expediente->id) }}" class="btn btn-sm btn-warning shadow-sm">
+                                    <i class="bi bi-pencil-square"></i> Editar
+                                </a>
+                                <form action="{{ route('expedientes.destroy', $expediente->id) }}" method="POST" class="d-inline">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-sm btn-danger shadow-sm"
+                                        onclick="return confirm('¿Está seguro de eliminar este expediente?')">
+                                        <i class="bi bi-trash"></i> Eliminar
+                                    </button>
+                                </form>
+                            @endif
                         </td>
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="8" class="text-center text-muted py-3">No hay expedientes registrados</td>
+                        <td colspan="9" class="text-center text-muted py-3">
+                            El Usuario No tiene expedientes registrados
+                        </td>
                     </tr>
                     @endforelse
                 </tbody>

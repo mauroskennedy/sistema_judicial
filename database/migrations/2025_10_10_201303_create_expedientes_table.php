@@ -21,6 +21,7 @@ class CreateExpedientesTable extends Migration
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
             $table->foreignId('tipo_id')->constrained('tipos')->onDelete('cascade');
             $table->foreignId('estado_id')->constrained('estados')->onDelete('cascade');
+            $table->foreignId('despachi_id')->constrained('despachos')->onDelete('cascade');
 
             $table->date('fecha')->nullable(); 
             $table->timestamps();

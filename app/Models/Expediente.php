@@ -13,6 +13,7 @@ class Expediente extends Model
         'user_id',
         'tipo_id',
         'estado_id',
+        'despacho_id',
         'fecha',
     ];
 
@@ -26,6 +27,12 @@ class Expediente extends Model
     {
         return $this->belongsTo(Tipo::class);
     }
+
+    public function despacho()
+    {
+        return $this->belongsTo(Despacho::class);
+    }
+
 
     public function estado()
     {

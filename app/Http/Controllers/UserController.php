@@ -15,13 +15,13 @@ class UserController extends Controller
         return view('users.index', compact('users'));
     }
 
-    // Mostrar formulario de creación
+ 
     public function create()
     {
         return view('users.create');
     }
 
-    // Guardar un nuevo usuario
+   
     public function store(Request $request)
     {
         $request->validate([
@@ -47,22 +47,23 @@ class UserController extends Controller
         return redirect()->route('users.index')->with('success', 'Usuario creado correctamente');
     }
 
-    // Mostrar formulario de edición
+ 
     public function edit(User $user)
     {
         return view('users.edit', compact('user'));
     }
 
-    // Actualizar usuario
+  
     public function update(Request $request, User $user)
     {
         $request->validate([
             'nombre' => 'required|string|max:255',
             'apellido_pat' => 'required|string|max:255',
             'apellido_mat' => 'nullable|string|max:255',
-            'ci' => 'nullable|string|max:20|unique:users,ci,'.$user->id,
-            'email' => 'required|email|unique:users,email,'.$user->id,
+            'ci' => 'nullable|string|max:20|unique:users,ci,' . $user->id,
+            'email' => 'required|email|unique:users,email,' . $user->id,
             'role' => 'required|in:admin,usuarios',
+            'password' => 'nullable|string|min:6', 
         ]);
 
         $user->update([
@@ -74,8 +75,8 @@ class UserController extends Controller
             'role' => $request->role,
         ]);
 
-        // Si se cambia la contraseña opcionalmente
-        if($request->filled('password')){
+        // 👇 Si se cambia la contraseña, se guarda cifrada
+        if ($request->filled('password')) {
             $user->password = Hash::make($request->password);
             $user->save();
         }

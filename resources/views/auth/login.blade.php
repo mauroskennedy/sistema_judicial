@@ -7,7 +7,7 @@
         <div class="text-center">
             <img src="{{ asset('images/logo.jfif') }}" alt="Logo" class="login-logo mb-3">
             <h2 class="fw-bold text-uppercase">SISTEMA DE DIGITALIZACIÓN JUDICIAL</h2>
-            <p class="mt-2 fs-5">Dirección Departamental de La Paz - El Alto</p>
+            <p class="mt-2 fs-5">Juzgados de la Ciudad de El Alto</p>
         </div>
     </div>
 

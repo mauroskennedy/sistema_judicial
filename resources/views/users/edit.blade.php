@@ -9,37 +9,74 @@
                     <h4 class="mb-0">Editar Usuario</h4>
                 </div>
                 <div class="card-body">
+                    {{-- Mensaje de éxito --}}
+                    @if (session('success'))
+                        <div class="alert alert-success">{{ session('success') }}</div>
+                    @endif
+
                     <form action="{{ route('users.update', $user->id) }}" method="POST">
                         @csrf
                         @method('PUT')
 
                         <div class="row g-3">
                             <div class="col-md-6">
-                                <label for="nombre" class="form-label fw-semibold">Nombre <span class="text-danger">*</span></label>
-                                <input type="text" name="nombre" class="form-control" value="{{ $user->nombre }}" required>
+                                <label class="form-label fw-semibold">Nombre <span class="text-danger">*</span></label>
+                                <input type="text" name="nombre" class="form-control" value="{{ old('nombre', $user->nombre) }}" required>
+                                @error('nombre')
+                                    <small class="text-danger">{{ $message }}</small>
+                                @enderror
                             </div>
+
                             <div class="col-md-6">
-                                <label for="apellido_pat" class="form-label fw-semibold">Apellido Paterno <span class="text-danger">*</span></label>
-                                <input type="text" name="apellido_pat" class="form-control" value="{{ $user->apellido_pat }}" required>
+                                <label class="form-label fw-semibold">Apellido Paterno <span class="text-danger">*</span></label>
+                                <input type="text" name="apellido_pat" class="form-control" value="{{ old('apellido_pat', $user->apellido_pat) }}" required>
+                                @error('apellido_pat')
+                                    <small class="text-danger">{{ $message }}</small>
+                                @enderror
                             </div>
+
                             <div class="col-md-6">
-                                <label for="apellido_mat" class="form-label fw-semibold">Apellido Materno</label>
-                                <input type="text" name="apellido_mat" class="form-control" value="{{ $user->apellido_mat }}">
+                                <label class="form-label fw-semibold">Apellido Materno</label>
+                                <input type="text" name="apellido_mat" class="form-control" value="{{ old('apellido_mat', $user->apellido_mat) }}">
+                                @error('apellido_mat')
+                                    <small class="text-danger">{{ $message }}</small>
+                                @enderror
                             </div>
+
                             <div class="col-md-6">
-                                <label for="ci" class="form-label fw-semibold">CI</label>
-                                <input type="text" name="ci" class="form-control" value="{{ $user->ci }}">
+                                <label class="form-label fw-semibold">CI</label>
+                                <input type="text" name="ci" class="form-control" value="{{ old('ci', $user->ci) }}">
+                                @error('ci')
+                                    <small class="text-danger">{{ $message }}</small>
+                                @enderror
                             </div>
+
                             <div class="col-md-6">
-                                <label for="email" class="form-label fw-semibold">Correo Electrónico <span class="text-danger">*</span></label>
-                                <input type="email" name="email" class="form-control" value="{{ $user->email }}" required>
+                                <label class="form-label fw-semibold">Correo Electrónico <span class="text-danger">*</span></label>
+                                <input type="email" name="email" class="form-control" value="{{ old('email', $user->email) }}" required>
+                                @error('email')
+                                    <small class="text-danger">{{ $message }}</small>
+                                @enderror
                             </div>
+
                             <div class="col-md-6">
-                                <label for="role" class="form-label fw-semibold">Rol <span class="text-danger">*</span></label>
+                                <label for="password" class="form-label fw-semibold">Nueva Contraseña</label>
+                                <input type="password" name="password" class="form-control" placeholder="Dejar vacío si no deseas cambiarla">
+                                @error('password')
+                                    <small class="text-danger">{{ $message }}</small>
+                                @enderror
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Rol <span class="text-danger">*</span></label>
                                 <select name="role" class="form-select" required>
-                                    <option value="admin" {{ $user->role == 'admin' ? 'selected' : '' }}>Admin</option>
-                                    <option value="usuarios" {{ $user->role == 'usuarios' ? 'selected' : '' }}>Usuario</option>
+                                    <option value="">Seleccione rol</option>
+                                    <option value="admin" {{ old('role', $user->role) == 'admin' ? 'selected' : '' }}>Admin</option>
+                                    <option value="usuarios" {{ old('role', $user->role) == 'usuarios' ? 'selected' : '' }}>Usuario</option>
                                 </select>
+                                @error('role')
+                                    <small class="text-danger">{{ $message }}</small>
+                                @enderror
                             </div>
                         </div>
 

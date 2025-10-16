@@ -19,7 +19,7 @@
                         <th>Apellidos</th>
                         <th>CI</th>
                         <th>Email</th>
-                        <th>Rol</th>
+                        <th>Rol</th>  
                         <th class="text-center">Acciones</th>
                     </tr>
                 </thead>

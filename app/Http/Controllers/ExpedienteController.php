@@ -6,7 +6,9 @@ use App\Models\Expediente;
 use App\Models\User;
 use App\Models\Tipo;
 use App\Models\Estado;
+use App\Models\Despacho;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ExpedienteController extends Controller
 {
@@ -20,10 +22,19 @@ class ExpedienteController extends Controller
      * Mostrar listado de expedientes
      */
     public function index()
-    {
-        $expedientes = Expediente::with(['user', 'tipo', 'estado'])->get();
-        return view('expedientes.index', compact('expedientes'));
+{
+    if (Auth::user()->role == 'admin') {
+        // Admin ve todos los expedientes
+        $expedientes = Expediente::with(['user', 'tipo', 'estado', 'despacho'])->get();
+    } else {
+        // Usuario normal ve solo sus expedientes
+        $expedientes = Expediente::with(['user', 'tipo', 'estado', 'despacho'])
+                        ->where('user_id', Auth::id())
+                        ->get();
     }
+
+    return view('expedientes.index', compact('expedientes'));
+}
 
     /**
      * Formulario para crear nuevo expediente
@@ -33,8 +44,9 @@ class ExpedienteController extends Controller
         $users = User::orderBy('apellido_pat')->get();
         $tipos = Tipo::orderBy('nombre_tipo')->get();
         $estados = Estado::orderBy('nombre_estados')->get();
+        $despachos = Despacho::orderBy('nombre_despacho')->get();
 
-        return view('expedientes.create', compact('users', 'tipos', 'estados'));
+        return view('expedientes.create', compact('users', 'tipos', 'estados', 'despachos'));
     }
 
     /**
@@ -47,6 +59,7 @@ class ExpedienteController extends Controller
             'user_id'      => 'required|exists:users,id',
             'tipo_id'      => 'required|exists:tipos,id',
             'estado_id'    => 'required|exists:estados,id',
+            'despacho_id'  => 'required|exists:despachos,id',
             'fecha'        => 'nullable|date',
         ]);
 
@@ -55,6 +68,7 @@ class ExpedienteController extends Controller
             'user_id'      => $request->user_id,
             'tipo_id'      => $request->tipo_id,
             'estado_id'    => $request->estado_id,
+            'despacho_id'  => $request->despacho_id,
             'fecha'        => $request->fecha,
         ]);
 
@@ -70,8 +84,9 @@ class ExpedienteController extends Controller
         $users = User::orderBy('apellido_pat')->get();
         $tipos = Tipo::orderBy('nombre_tipo')->get();
         $estados = Estado::orderBy('nombre_estados')->get();
+        $despachos = Despacho::orderBy('nombre_despacho')->get();
 
-        return view('expedientes.edit', compact('expediente', 'users', 'tipos', 'estados'));
+        return view('expedientes.edit', compact('expediente', 'users', 'tipos', 'estados', 'despachos'));
     }
 
     /**
@@ -84,6 +99,7 @@ class ExpedienteController extends Controller
             'user_id'      => 'required|exists:users,id',
             'tipo_id'      => 'required|exists:tipos,id',
             'estado_id'    => 'required|exists:estados,id',
+            'despacho_id'  => 'required|exists:despachos,id',
             'fecha'        => 'nullable|date',
         ]);
 
@@ -92,6 +108,7 @@ class ExpedienteController extends Controller
             'user_id'      => $request->user_id,
             'tipo_id'      => $request->tipo_id,
             'estado_id'    => $request->estado_id,
+            'despacho_id'  => $request->despacho_id,
             'fecha'        => $request->fecha,
         ]);
 
@@ -105,6 +122,7 @@ class ExpedienteController extends Controller
     public function destroy(Expediente $expediente)
     {
         $expediente->delete();
+
         return redirect()->route('expedientes.index')
             ->with('success', 'Expediente eliminado correctamente.');
     }
